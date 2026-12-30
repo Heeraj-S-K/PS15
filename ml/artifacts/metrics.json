@@ -1,0 +1,311 @@
+{
+  "dataset_type": "synthetic_smoke_test_only",
+  "banner": "Synthetic Pipeline Smoke Test \u2014 Demo Data Only",
+  "status_label": "PIPELINE TEST ONLY (SYNTHETIC SMOKE TEST) \u2014 NOT USED FOR LIVE ACCURACY CLAIMS OR CLINICAL DECISIONS.",
+  "warning": "Pipeline smoke test trained on synthetic data only. Do NOT use for real hospital accuracy claims or clinical decisions.",
+  "model_version": "0.1.0-smoke",
+  "model_name": "xgboost_hist_cuda",
+  "generated_at_utc": "2026-12-30T15:27:17.562624+00:00",
+  "seed": 42,
+  "split": {
+    "method": "chronological_sorted_stage_start_time",
+    "train_rows": 70000,
+    "val_rows": 15000,
+    "test_rows": 15000,
+    "train_start": "2026-01-05 00:01:11",
+    "train_end": "2026-02-05 11:46:42",
+    "val_start": "2026-02-05 11:46:47",
+    "val_end": "2026-02-12 04:56:51",
+    "test_start": "2026-02-12 04:57:05",
+    "test_end": "2026-02-18 23:59:37"
+  },
+  "mae_min": 5.0725,
+  "rmse_min": 13.1728,
+  "median_ae_min": 2.1933,
+  "p90_coverage_pct": 89.407,
+  "p90_coverage_target_pct": 90.0,
+  "p90_coverage_in_87_93_band": true,
+  "test_metrics": {
+    "static_lookup_baseline": {
+      "mae_min": 13.4345,
+      "rmse_min": 25.6146,
+      "median_ae_min": 7.94
+    },
+    "ridge": {
+      "mae_min": 6.4378,
+      "rmse_min": 14.3321,
+      "median_ae_min": 3.4967
+    },
+    "lightgbm_p50": {
+      "mae_min": 5.1038,
+      "rmse_min": 13.0078,
+      "median_ae_min": 2.2358
+    },
+    "xgboost_p50": {
+      "mae_min": 5.0725,
+      "rmse_min": 13.1728,
+      "median_ae_min": 2.1933
+    }
+  },
+  "quantile_metrics": {
+    "p90_coverage_pct_actual_le_p90": 89.407,
+    "p10_below_pct_actual_lt_p10": 11.02,
+    "p10_p90_interval_coverage_pct": 78.387,
+    "mean_p10_p90_interval_width_min": 13.5371,
+    "mean_p50_to_p90_gap_min": 8.0119,
+    "pinball_loss_p10": 0.878,
+    "pinball_loss_p50": 2.5363,
+    "pinball_loss_p90": 1.9608,
+    "monotonicity_violations_after_postprocess": 0,
+    "raw_quantile_crossings_resolved_by_sort": 0
+  },
+  "baseline_delta": {
+    "definition": "positive mae_reduction_* means XGBoost P50 lowers MAE compared with that baseline",
+    "mae_reduction_vs_static_lookup_min": 8.362,
+    "mae_reduction_pct_vs_static_lookup": 62.24,
+    "mae_reduction_vs_ridge_min": 1.3653,
+    "mae_reduction_pct_vs_ridge": 21.21,
+    "mae_reduction_vs_lightgbm_min": 0.0313,
+    "signed_mae_delta_xgb_minus_static_min": -8.362,
+    "signed_mae_delta_xgb_minus_ridge_min": -1.3653,
+    "signed_mae_delta_xgb_minus_lgbm_min": -0.0313
+  },
+  "per_workflow_mae": {
+    "appointment": {
+      "test_rows": 2288,
+      "static_lookup_mae_min": 8.822,
+      "ridge_mae_min": 4.1961,
+      "lightgbm_mae_min": 3.3407,
+      "xgboost_mae_min": 3.3195,
+      "xgboost_improvement_pct_vs_static": 62.37
+    },
+    "equipment": {
+      "test_rows": 2326,
+      "static_lookup_mae_min": 32.2176,
+      "ridge_mae_min": 14.1587,
+      "lightgbm_mae_min": 11.3677,
+      "xgboost_mae_min": 11.3456,
+      "xgboost_improvement_pct_vs_static": 64.78
+    },
+    "sample": {
+      "test_rows": 3012,
+      "static_lookup_mae_min": 6.4352,
+      "ridge_mae_min": 3.8017,
+      "lightgbm_mae_min": 2.9726,
+      "xgboost_mae_min": 2.9666,
+      "xgboost_improvement_pct_vs_static": 53.9
+    },
+    "queue_token": {
+      "test_rows": 2377,
+      "static_lookup_mae_min": 12.187,
+      "ridge_mae_min": 6.2293,
+      "lightgbm_mae_min": 4.9501,
+      "xgboost_mae_min": 4.928,
+      "xgboost_improvement_pct_vs_static": 59.56
+    },
+    "handoff": {
+      "test_rows": 2240,
+      "static_lookup_mae_min": 7.1727,
+      "ridge_mae_min": 4.5167,
+      "lightgbm_mae_min": 3.1892,
+      "xgboost_mae_min": 3.1601,
+      "xgboost_improvement_pct_vs_static": 55.94
+    },
+    "bed_unit": {
+      "test_rows": 2757,
+      "static_lookup_mae_min": 15.2255,
+      "ridge_mae_min": 6.4048,
+      "lightgbm_mae_min": 5.2984,
+      "xgboost_mae_min": 5.2142,
+      "xgboost_improvement_pct_vs_static": 65.75
+    }
+  },
+  "ablation_config_prior_duration_min": {
+    "note": "Both variants trained on Train only, early-stopped/selected on Val only, and evaluated here once on Test.",
+    "test_mae_with_config_prior_min": 5.0725,
+    "test_mae_without_config_prior_min": 5.1051,
+    "test_delta_with_minus_without_min": -0.0326,
+    "primary_deployed_variant": "with_config_prior",
+    "variants": {
+      "without_config_prior": {
+        "feature_count": 27,
+        "method": "raw_absoluteerror",
+        "val_metrics": {
+          "mae_min": 5.2996,
+          "rmse_min": 13.7699,
+          "median_ae_min": 2.2493
+        },
+        "test_metrics": {
+          "mae_min": 5.1051,
+          "rmse_min": 13.2029,
+          "median_ae_min": 2.2271
+        }
+      },
+      "with_config_prior": {
+        "feature_count": 28,
+        "method": "raw_absoluteerror",
+        "val_metrics": {
+          "mae_min": 5.2537,
+          "rmse_min": 13.7589,
+          "median_ae_min": 2.186
+        },
+        "test_metrics": {
+          "mae_min": 5.0725,
+          "rmse_min": 13.1728,
+          "median_ae_min": 2.1933
+        }
+      }
+    }
+  },
+  "inference_latency_ms": {
+    "single_row_api_calls_count": 200,
+    "single_row_api_mean_ms": 5.5065,
+    "single_row_api_p50_ms": 5.291,
+    "single_row_api_p95_ms": 7.2523,
+    "single_row_pure_model_mean_ms": 0.24301,
+    "single_row_pure_model_p95_ms": 0.75545,
+    "batch_1000_pure_model_total_ms": 13.7795,
+    "batch_1000_pure_model_per_row_ms": 0.01378,
+    "batch_1000_vectorized_pipeline_total_ms": 15.4766,
+    "batch_1000_vectorized_pipeline_per_row_ms": 0.01548,
+    "note": "Latency measured on CPU-loaded native boosters (inplace_predict). Single-row API includes JSON contract validation."
+  },
+  "shap": {
+    "dataset_type": "synthetic_smoke_test_only",
+    "banner": "Synthetic Pipeline Smoke Test \u2014 Demo Data Only",
+    "warning": "Pipeline smoke test trained on synthetic data only. Do NOT use for real hospital accuracy claims or clinical decisions.",
+    "test_rows_explained": 500,
+    "target_model": "xgb_p50.json",
+    "expected_value_min": 17.9755,
+    "top_3_source_feature_drivers": [
+      {
+        "feature": "config_prior_duration_min",
+        "mean_abs_shap_minutes": 7.4844
+      },
+      {
+        "feature": "stage",
+        "mean_abs_shap_minutes": 4.3244
+      },
+      {
+        "feature": "dept_stage_queue_len",
+        "mean_abs_shap_minutes": 1.8479
+      }
+    ],
+    "top_3_encoded_drivers": [
+      {
+        "feature": "config_prior_duration_min",
+        "mean_abs_shap_minutes": 7.4844
+      },
+      {
+        "feature": "stage=under_maintenance",
+        "mean_abs_shap_minutes": 3.0106
+      },
+      {
+        "feature": "dept_stage_queue_len",
+        "mean_abs_shap_minutes": 1.8479
+      }
+    ],
+    "ablation_without_config_prior_top_5_drivers": [
+      {
+        "feature": "stage",
+        "mean_abs_shap_minutes": 11.2858
+      },
+      {
+        "feature": "default_buffer_minutes",
+        "mean_abs_shap_minutes": 2.2936
+      },
+      {
+        "feature": "elapsed_since_created_min",
+        "mean_abs_shap_minutes": 2.1368
+      },
+      {
+        "feature": "dept_stage_queue_len",
+        "mean_abs_shap_minutes": 1.7832
+      },
+      {
+        "feature": "prior_blocked_attempts",
+        "mean_abs_shap_minutes": 1.4976
+      }
+    ],
+    "top_10_source_features": [
+      {
+        "feature": "config_prior_duration_min",
+        "mean_abs_shap_minutes": 7.4844
+      },
+      {
+        "feature": "stage",
+        "mean_abs_shap_minutes": 4.3244
+      },
+      {
+        "feature": "dept_stage_queue_len",
+        "mean_abs_shap_minutes": 1.8479
+      },
+      {
+        "feature": "prior_blocked_attempts",
+        "mean_abs_shap_minutes": 1.5271
+      },
+      {
+        "feature": "default_buffer_minutes",
+        "mean_abs_shap_minutes": 1.4149
+      },
+      {
+        "feature": "dept_code",
+        "mean_abs_shap_minutes": 1.3133
+      },
+      {
+        "feature": "dept_active_maint_count",
+        "mean_abs_shap_minutes": 1.1304
+      },
+      {
+        "feature": "is_shift_change_window",
+        "mean_abs_shap_minutes": 0.585
+      },
+      {
+        "feature": "item_type",
+        "mean_abs_shap_minutes": 0.5109
+      },
+      {
+        "feature": "dept_unavailable_res_count",
+        "mean_abs_shap_minutes": 0.5054
+      }
+    ],
+    "demo_w2_cleaning_row_prediction_min": 37.69,
+    "demo_w2_cleaning_top_3_drivers": [
+      {
+        "feature": "config_prior_duration_min",
+        "shap_effect_minutes": 15.679,
+        "direction": "increases predicted duration"
+      },
+      {
+        "feature": "stage=cleaning_in_progress",
+        "shap_effect_minutes": 3.911,
+        "direction": "increases predicted duration"
+      },
+      {
+        "feature": "prior_blocked_attempts",
+        "shap_effect_minutes": -1.66,
+        "direction": "decreases predicted duration"
+      }
+    ]
+  },
+  "smoke_test_contract": {
+    "passed": true,
+    "scenario_count": 4,
+    "extra_checks": {
+      "unseen_stage_fallback_passed": true,
+      "missing_model_files_fallback_passed": true,
+      "nan_burst_fallback_passed": true,
+      "single_isolated_nan_imputed_passed": true,
+      "surge_p50_greater_than_normal_p50": true,
+      "exact_contract_keys_monotonic_positive_no_banned_words_passed": true
+    }
+  },
+  "leakage_guards": {
+    "forbidden_features_in_model": [],
+    "chronological_split_only": true,
+    "encoders_fit_on_train_only": true,
+    "test_touched_only_in_evaluate": true,
+    "actor_or_item_ids_used": false
+  },
+  "honesty_script_for_judges": "Our live platform intentionally uses transparent math on explicit synthetic durations rather than claiming unvalidated ML accuracy. Separately, we built an offline XGBoost pipeline smoke test against the exact same 16-table schema to prove that real `item_history_log` timestamps can plug in as a non-clinical duration estimator once a hospital collects real historical data."
+}

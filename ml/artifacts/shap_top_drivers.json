@@ -1,0 +1,118 @@
+{
+  "dataset_type": "synthetic_smoke_test_only",
+  "banner": "Synthetic Pipeline Smoke Test \u2014 Demo Data Only",
+  "warning": "Pipeline smoke test trained on synthetic data only. Do NOT use for real hospital accuracy claims or clinical decisions.",
+  "test_rows_explained": 500,
+  "target_model": "xgb_p50.json",
+  "expected_value_min": 17.9755,
+  "top_3_source_feature_drivers": [
+    {
+      "feature": "config_prior_duration_min",
+      "mean_abs_shap_minutes": 7.4844
+    },
+    {
+      "feature": "stage",
+      "mean_abs_shap_minutes": 4.3244
+    },
+    {
+      "feature": "dept_stage_queue_len",
+      "mean_abs_shap_minutes": 1.8479
+    }
+  ],
+  "top_3_encoded_drivers": [
+    {
+      "feature": "config_prior_duration_min",
+      "mean_abs_shap_minutes": 7.4844
+    },
+    {
+      "feature": "stage=under_maintenance",
+      "mean_abs_shap_minutes": 3.0106
+    },
+    {
+      "feature": "dept_stage_queue_len",
+      "mean_abs_shap_minutes": 1.8479
+    }
+  ],
+  "ablation_without_config_prior_top_5_drivers": [
+    {
+      "feature": "stage",
+      "mean_abs_shap_minutes": 11.2858
+    },
+    {
+      "feature": "default_buffer_minutes",
+      "mean_abs_shap_minutes": 2.2936
+    },
+    {
+      "feature": "elapsed_since_created_min",
+      "mean_abs_shap_minutes": 2.1368
+    },
+    {
+      "feature": "dept_stage_queue_len",
+      "mean_abs_shap_minutes": 1.7832
+    },
+    {
+      "feature": "prior_blocked_attempts",
+      "mean_abs_shap_minutes": 1.4976
+    }
+  ],
+  "top_10_source_features": [
+    {
+      "feature": "config_prior_duration_min",
+      "mean_abs_shap_minutes": 7.4844
+    },
+    {
+      "feature": "stage",
+      "mean_abs_shap_minutes": 4.3244
+    },
+    {
+      "feature": "dept_stage_queue_len",
+      "mean_abs_shap_minutes": 1.8479
+    },
+    {
+      "feature": "prior_blocked_attempts",
+      "mean_abs_shap_minutes": 1.5271
+    },
+    {
+      "feature": "default_buffer_minutes",
+      "mean_abs_shap_minutes": 1.4149
+    },
+    {
+      "feature": "dept_code",
+      "mean_abs_shap_minutes": 1.3133
+    },
+    {
+      "feature": "dept_active_maint_count",
+      "mean_abs_shap_minutes": 1.1304
+    },
+    {
+      "feature": "is_shift_change_window",
+      "mean_abs_shap_minutes": 0.585
+    },
+    {
+      "feature": "item_type",
+      "mean_abs_shap_minutes": 0.5109
+    },
+    {
+      "feature": "dept_unavailable_res_count",
+      "mean_abs_shap_minutes": 0.5054
+    }
+  ],
+  "demo_w2_cleaning_row_prediction_min": 37.69,
+  "demo_w2_cleaning_top_3_drivers": [
+    {
+      "feature": "config_prior_duration_min",
+      "shap_effect_minutes": 15.679,
+      "direction": "increases predicted duration"
+    },
+    {
+      "feature": "stage=cleaning_in_progress",
+      "shap_effect_minutes": 3.911,
+      "direction": "increases predicted duration"
+    },
+    {
+      "feature": "prior_blocked_attempts",
+      "shap_effect_minutes": -1.66,
+      "direction": "decreases predicted duration"
+    }
+  ]
+}
