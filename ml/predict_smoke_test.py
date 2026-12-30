@@ -464,8 +464,15 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.input_json:
-        candidate = Path(args.input_json)
-        text = candidate.read_text(encoding="utf-8") if candidate.exists() else args.input_json
+        raw_arg = args.input_json.strip()
+        if raw_arg.startswith("{"):
+            text = raw_arg
+        else:
+            try:
+                candidate = Path(raw_arg)
+                text = candidate.read_text(encoding="utf-8") if candidate.is_file() else raw_arg
+            except OSError:
+                text = raw_arg
         payload = json.loads(text)
         resp = predict_duration(payload, args.artifacts_dir)
         assert_response_contract(resp)

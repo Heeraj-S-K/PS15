@@ -37,7 +37,7 @@ ml/
 ├── duration_provider.py                 # DURATION_SOURCE env-flag wrapper (default "static")
 ├── run_all.py                           # One-command generate -> train -> evaluate -> smoke test
 ├── tests/
-│   └── test_pipeline.py                 # 15 stdlib unittest tests (no extra test framework needed)
+│   └── test_pipeline.py                 # 16 stdlib unittest tests (no extra test framework needed)
 ├── sql/
 │   └── real_log_feature_extraction.sql  # Reference PostgreSQL point-in-time query for future REAL logs (not run here)
 ├── data/
@@ -137,10 +137,14 @@ ml/.venv/bin/python ml/evaluate.py
 # Step 5 — Run the 5 Section 09 smoke-test checks and print the exact JSON contracts
 ml/.venv/bin/python ml/predict_smoke_test.py
 
-# Predict on your own JSON payload (string or path to a .json file)
-ml/.venv/bin/python ml/predict_smoke_test.py --input-json '{"item_type":"bed_unit","stage":"cleaning_in_progress","dept_code":"W2","hour_of_day":10}'
+# Predict on your own JSON payload (full JSON string >255 chars supported, or path to a .json file).
+# Note: predict_duration expects a full feature vector — omitted numeric keys count as missing inputs
+# and >=3 missing numerics trigger safe fallback by design. Prefer make_smoke_input(...) in Python
+# (see below) which fills all defaults automatically, or dump make_smoke_input() to a .json file:
+ml/.venv/bin/python -c "import sys,json; sys.path.insert(0,'ml'); from predict_smoke_test import make_smoke_input; json.dump(make_smoke_input(item_type='bed_unit',stage='cleaning_in_progress',dept_code='W2',hour_of_day=10), open('my_input.json','w'), indent=2)"
+ml/.venv/bin/python ml/predict_smoke_test.py --input-json my_input.json
 
-# Unit tests (15 tests: generator safety, PII/ban rejection, label reversal logic, split, encoder, contract, fallbacks)
+# Unit tests (16 tests: generator safety, PII/ban rejection, label reversal logic, split, encoder, CLI contract, fallbacks)
 ml/.venv/bin/python -m unittest discover -s ml/tests -v
 ```
 
@@ -161,7 +165,7 @@ payload = make_smoke_input(
 result = predict_duration(payload)
 ```
 
-`make_smoke_input(**overrides)` fills realistic defaults, syncs clock-derived fields (`hour_sin`, `hour_cos`, `shift_code`, shift minutes) when `hour_of_day` is overridden, and defaults `config_prior_duration_min` from `task_duration_configs`. `predict_duration` accepts a plain partial dict of features too — omitted numeric features use train medians (`config_prior_duration_min` defaults to the static baseline), while missing/unseen categorical features intentionally trigger fallback.
+`make_smoke_input(**overrides)` fills realistic defaults, syncs clock-derived fields (`hour_sin`, `hour_cos`, `shift_code`, shift minutes) when `hour_of_day` is overridden, and defaults `config_prior_duration_min` from `task_duration_configs`. It is the recommended way to try custom inputs because `predict_duration` enforces a strict NaN-burst guard: any numeric feature whose value is missing/`None`/`NaN` counts toward the burst threshold (**>= 3 missing numerics triggers fallback with `fallback_used: true`**), while **1–2** missing numerics are median-imputed from train medians. All 6 categorical features must be present and in-vocabulary or fallback fires immediately.
 
 ---
 

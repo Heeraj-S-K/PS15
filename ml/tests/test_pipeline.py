@@ -244,6 +244,29 @@ class TrainedArtifactTests(unittest.TestCase):
         unknown_out = estimate_duration(payload, duration_source="not_a_mode")
         self.assertEqual(unknown_out["duration_source"], "static")
 
+    def test_cli_input_json_inline_and_file(self) -> None:
+        import json
+        import subprocess
+        import tempfile
+
+        full = make_smoke_input(item_type="bed_unit", stage="cleaning_in_progress", dept_code="W2", hour_of_day=10)
+        script = str(ML_DIR / "predict_smoke_test.py")
+        py = sys.executable
+
+        r_inline = subprocess.run([py, script, "--input-json", json.dumps(full)], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r_inline.returncode, 0, r_inline.stderr)
+        out_inline = json.loads(r_inline.stdout)
+        self.assertFalse(out_inline["fallback_used"])
+        self.assertEqual(list(out_inline.keys()), CONTRACT_KEYS)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "payload.json"
+            p.write_text(json.dumps(full), encoding="utf-8")
+            r_file = subprocess.run([py, script, "--input-json", str(p)], capture_output=True, text=True, timeout=60)
+            self.assertEqual(r_file.returncode, 0, r_file.stderr)
+            out_file = json.loads(r_file.stdout)
+            self.assertEqual(out_inline, out_file)
+
     def test_metrics_and_schema_files_are_honest_and_consistent(self) -> None:
         import json
 
